@@ -512,6 +512,44 @@ fn fallback_shortcuts() -> Shortcuts {
     // CTRL+Alt+L clears the scrollback.
     bind!([Ctrl, Alt], "L", ClearScrollback);
 
+    // macOS Terminal.app & iTerm2 built-in Command (Super) and Ctrl+Shift bindings
+    bind!([Super], "C", Copy);
+    bind!([Super], "V", Paste);
+    bind!([Super], "A", SelectAll);
+    bind!([Super], "F", Find);
+    bind!([Super], ",", Settings);
+    bind!([Super], "K", ClearScrollback);
+    bind!([Ctrl, Shift], "K", ClearScrollback);
+    bind!([Super], "T", TabNew);
+    bind!([Super], "N", WindowNew);
+    bind!([Super], "W", TabClose);
+    bind!([Super, Shift], "W", WindowClose);
+    bind!([Super], "D", PaneSplitVertical);
+    bind!([Super, Shift], "D", PaneSplitHorizontal);
+    bind!([Super, Shift], "Enter", PaneToggleMaximized);
+    bind!([Super, Alt], "ArrowLeft", PaneFocusLeft);
+    bind!([Super, Alt], "ArrowRight", PaneFocusRight);
+    bind!([Super, Alt], "ArrowUp", PaneFocusUp);
+    bind!([Super, Alt], "ArrowDown", PaneFocusDown);
+    bind!([Super, Shift], "[", TabPrev);
+    bind!([Super, Shift], "]", TabNext);
+    bind!([Super, Shift], "{", TabPrev);
+    bind!([Super, Shift], "}", TabNext);
+    bind!([Super], "1", TabActivate0);
+    bind!([Super], "2", TabActivate1);
+    bind!([Super], "3", TabActivate2);
+    bind!([Super], "4", TabActivate3);
+    bind!([Super], "5", TabActivate4);
+    bind!([Super], "6", TabActivate5);
+    bind!([Super], "7", TabActivate6);
+    bind!([Super], "8", TabActivate7);
+    bind!([Super], "9", TabActivate8);
+    bind!([Super], "0", ZoomReset);
+    bind!([Super], "-", ZoomOut);
+    bind!([Super], "=", ZoomIn);
+    bind!([Super], "+", ZoomIn);
+    bind!([Super, Ctrl], "F", ToggleFullscreen);
+
     Shortcuts(shortcuts)
 }
 

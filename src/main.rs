@@ -1957,8 +1957,14 @@ impl Application for App {
                     let entity = entity_opt.unwrap_or_else(|| tab_model.active());
                     if let Some(terminal) = tab_model.data::<Mutex<Terminal>>(entity) {
                         let terminal = terminal.lock().unwrap();
-                        let mut term = terminal.term.lock();
-                        term.grid_mut().clear_history();
+                        let in_alt = {
+                            let mut term = terminal.term.lock();
+                            term.grid_mut().clear_history();
+                            term.mode().contains(alacritty_terminal::term::TermMode::ALT_SCREEN)
+                        };
+                        if !in_alt {
+                            terminal.input_no_scroll(b"\x0c".to_vec());
+                        }
                     }
                 }
             }

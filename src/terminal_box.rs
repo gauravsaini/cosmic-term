@@ -956,6 +956,35 @@ where
                     }
                 }
 
+                let is_alt_screen = terminal.term.lock().mode().contains(TermMode::ALT_SCREEN);
+                if !is_alt_screen && !modifiers.shift() && !modifiers.control() {
+                    if modifiers.alt() && !modifiers.logo() {
+                        let mac_alt_seq: Option<&'static [u8]> = match named {
+                            Named::ArrowLeft => Some(b"\x1bb"),
+                            Named::ArrowRight => Some(b"\x1bf"),
+                            Named::Delete => Some(b"\x1bd"),
+                            _ => None,
+                        };
+                        if let Some(bytes) = mac_alt_seq {
+                            terminal.input_scroll(bytes.to_vec());
+                            shell.capture_event();
+                            return;
+                        }
+                    } else if modifiers.logo() && !modifiers.alt() {
+                        let mac_cmd_seq: Option<&'static [u8]> = match named {
+                            Named::ArrowLeft => Some(b"\x01"),
+                            Named::ArrowRight => Some(b"\x05"),
+                            Named::Backspace => Some(b"\x15"),
+                            _ => None,
+                        };
+                        if let Some(bytes) = mac_cmd_seq {
+                            terminal.input_scroll(bytes.to_vec());
+                            shell.capture_event();
+                            return;
+                        }
+                    }
+                }
+
                 let mod_no = calculate_modifier_number(state);
                 let escape_code = match named {
                     Named::Insert => csi("2", "~", mod_no),
