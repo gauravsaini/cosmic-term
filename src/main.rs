@@ -87,6 +87,7 @@ mod dnd;
 use clap_lex::RawArgs;
 
 static ICON_CACHE: LazyLock<Mutex<IconCache>> = LazyLock::new(|| Mutex::new(IconCache::new()));
+static ICU_GUARD: std::sync::OnceLock<alphonso_icu::Icu> = std::sync::OnceLock::new();
 
 pub fn icon_cache_get(name: &'static str, size: u16) -> widget::icon::Icon {
     let mut icon_cache = ICON_CACHE.lock().unwrap();
@@ -159,6 +160,12 @@ fn main() -> Result<(), Box<dyn Error>> {
                 process::exit(1);
             }
         }
+    }
+
+    let mut icu_spec = alphonso_icu::ProcessSpec::new("cosmic-term", env!("CARGO_PKG_VERSION"));
+    icu_spec.default_filter = String::from("warn");
+    if let Ok(icu) = alphonso_icu::init(icu_spec) {
+        let _ = ICU_GUARD.set(icu);
     }
 
     localize::localize();

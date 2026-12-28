@@ -7,6 +7,7 @@ license = "GPL-3.0-only"
 rust-version = "1.93"
 
 [dependencies]
+alphonso-icu = { path = "/mnt/sdc2/cosmic-mac/alphonso-icu" }
 alacritty_terminal = "0.26.0"
 hex_color = { version = "3", features = ["serde"] }
 indexmap = "2"

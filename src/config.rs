@@ -253,7 +253,7 @@ impl Default for Config {
             dim_font_weight: Weight::NORMAL.0,
             focus_follow_mouse: false,
             tab_new_inherit_working_directory: false,
-            font_name: "Noto Sans Mono".to_string(),
+            font_name: "JetBrains Mono".to_string(),
             font_size: 14,
             font_size_zoom_step_mul_100: 100,
             font_stretch: Stretch::Normal.to_number(),
